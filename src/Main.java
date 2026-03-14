@@ -1,9 +1,6 @@
 
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 // Press Shift twice to open the Search Everywhere dialog and type `show whitespaces`,
 // then press Enter. You can now see whitespace characters in your code.
@@ -23,13 +20,22 @@ public class Main {
             patient.display();
         }
         patientMap.get(2).display();
-        Scanner scanner = new Scanner(System.in);
+        /*Scanner scanner = new Scanner(System.in);
         System.out.print("Enter patient ID to search: ");
         int id = scanner.nextInt();
         if(patientMap.containsKey(id)) {
             patientMap.get(id).display();
         } else {
             System.out.println("Patient not found.");
+        }*/
+        Collections.sort(patients);
+        for (Patient patient : patients) {
+            patient.display();
+        }
+        Collections.sort(patients, new NameComparator());
+        System.out.println("Patients sorted by name:");
+        for (Patient patient : patients) {
+            patient.display();
         }
     }
 
